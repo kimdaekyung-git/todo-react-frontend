@@ -1,0 +1,500 @@
+:root {
+  --bg-color: #f5f5f5;
+  --paper-color: #ffffff;
+  --text-color: #333333;
+  --accent-color: #333;
+  --font-hand: 'Gaegu', cursive;
+  --border-style: 2px solid #333;
+  --border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+
+  /* Importance Colors */
+  --imp-3-bg: #ffecec;
+  --imp-3-border: #ff6b6b;
+  --imp-2-bg: #fff8e1;
+  --imp-2-border: #ffb74d;
+  --imp-1-bg: #ffffff;
+  --imp-1-border: #333333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-hand);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.main-container {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.main-header h1 {
+  font-size: 2.5rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Paper Sheet Style */
+.paper-sheet {
+  background: var(--paper-color);
+  width: 100%;
+  min-height: 700px;
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.paper-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.paper-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.cheer-text {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* Input Section */
+.input-section {
+  margin-bottom: 2rem;
+  border-bottom: 2px dashed #ddd;
+  padding-bottom: 1.5rem;
+}
+
+.input-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  align-items: center;
+}
+
+input,
+textarea {
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  outline: none;
+  width: 100%;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #000;
+  background: #fffcf0;
+}
+
+textarea {
+  resize: none;
+}
+
+/* Importance Selector */
+.importance-selector {
+  display: flex;
+  gap: 2px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: #ddd;
+  user-select: none;
+}
+
+.importance-selector .star-option:hover,
+.importance-selector .star-option.active {
+  color: #ffb74d;
+}
+
+.btn-doodle {
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: #fff;
+  border: 2px solid #333;
+  padding: 0.5rem 1.5rem;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  cursor: pointer;
+  transition: transform 0.1s;
+  white-space: nowrap;
+}
+
+.btn-doodle:hover {
+  transform: scale(1.05) rotate(-2deg);
+  background: #f0f0f0;
+}
+
+.btn-doodle:active {
+  transform: scale(0.95);
+}
+
+/* Memo List */
+.memo-list {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.memo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: 1.4rem;
+  padding: 0.8rem;
+  transition: all 0.2s;
+  border-radius: 15px;
+  border: 2px solid transparent;
+  /* Default invisible border */
+}
+
+/* Importance Levels */
+.memo-item.importance-1 {
+  border-color: transparent;
+}
+
+.memo-item.importance-2 {
+  background-color: var(--imp-2-bg);
+  border-color: var(--imp-2-border);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+.memo-item.importance-3 {
+  background-color: var(--imp-3-bg);
+  border-color: var(--imp-3-border);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+/* Completed State */
+.memo-item.completed {
+  opacity: 0.6;
+}
+
+.memo-item.completed .memo-text-group {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.memo-checkbox-look {
+  min-width: 24px;
+  height: 24px;
+  border: 2px solid #333;
+  border-radius: 4px;
+  margin-top: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  transition: background 0.2s;
+}
+
+.memo-checkbox-look:hover {
+  background: #eee;
+}
+
+.memo-checkbox-look.checked {
+  background: #333;
+  color: #fff;
+}
+
+.memo-checkbox-look.checked::after {
+  content: '✓';
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.memo-text-group {
+  flex-grow: 1;
+}
+
+.memo-title-text {
+  font-weight: 700;
+  display: block;
+}
+
+.memo-content-text {
+  font-size: 1.1rem;
+  color: #666;
+  display: block;
+}
+
+.memo-stars {
+  font-size: 1rem;
+  color: #ffb74d;
+  margin-left: 0.5rem;
+}
+
+.memo-actions {
+  display: flex;
+  gap: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.memo-item:hover .memo-actions {
+  opacity: 1;
+}
+
+.action-icon {
+  cursor: pointer;
+  font-size: 1rem;
+  color: #999;
+}
+
+.action-icon:hover {
+  color: #333;
+}
+
+/* Footer Doodles */
+.doodles-footer {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.brand-text {
+  font-size: 1rem;
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #fff9c4;
+  /* Light yellow memo pad color */
+  width: 90%;
+  max-width: 350px;
+  padding: 1.5rem;
+  border: 2px solid #333;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  /* Sketchy border */
+  box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-content h2 {
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.close-modal {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #555;
+}
+
+.modal-actions {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.modal-actions .btn-doodle {
+  background: #FF6B6B;
+  color: white;
+  border: 2px solid #333;
+  padding: 0.5rem 2rem;
+}
+
+.modal-actions .btn-doodle:hover {
+  background: #FF5252;
+  transform: scale(1.05);
+}
+
+/* Calendar Styles */
+.calendar-container {
+  width: 100%;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.calendar-nav-btn {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  background: none;
+  border: 2px solid #333;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.calendar-nav-btn:hover {
+  background: #333;
+  color: #fff;
+}
+
+.calendar-month-year {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-bottom: 0.5rem;
+}
+
+.weekday {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.5rem;
+  color: #666;
+}
+
+.weekday:first-child {
+  color: #ff6b6b;
+}
+
+.weekday:last-child {
+  color: #4dabf7;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.calendar-day:hover {
+  background: #f0f0f0;
+  border-color: #333;
+}
+
+.calendar-day.other-month {
+  color: #ccc;
+}
+
+.calendar-day.today {
+  background: #fff3cd;
+  border-color: #ffb74d;
+  font-weight: 700;
+}
+
+.calendar-day.sunday {
+  color: #ff6b6b;
+}
+
+.calendar-day.saturday {
+  color: #4dabf7;
+}
+
+.todo-count {
+  position: absolute;
+  bottom: 5px;
+  font-size: 0.7rem;
+  background: #ff6b6b;
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+.login-required-message {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
+}
+
+.login-required-message a {
+  color: #333;
+  font-weight: 700;
+}
+
+#connection-status {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-family: sans-serif;
+  z-index: 9999;
+}
+
+.status-connecting {
+  background: #ffd700;
+  color: #000;
+}
